@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلة الأصيلة – نظام التأجير اليومي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e;--sur:#111827;--sur2:#1a2236;--sur3:#232f47;
+  --blue:#3b82f6;--indigo:#6366f1;--gold:#f59e0b;--green:#10b981;
+  --red:#ef4444;--orange:#f97316;--purple:#a855f7;
+  --tx:#f1f5f9;--tx2:#94a3b8;--bd:#1e2d4a;--r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo',sans-serif;min-height:100vh;}
+.app{display:flex;}
+/* SIDEBAR */
+.sidebar{width:235px;background:var(--sur);border-left:1px solid var(--bd);position:fixed;top:0;right:0;height:100vh;z-index:50;display:flex;flex-direction:column;overflow-y:auto;}
+.logo{padding:20px 16px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
+.logo-ico{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--indigo));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.logo-tx{font-size:13px;font-weight:700;line-height:1.4;}
+.logo-tx small{color:var(--blue);font-size:10px;display:block;font-weight:400;}
+nav{flex:1;padding:10px 8px;display:flex;flex-direction:column;gap:1px;}
+.nsec{font-size:9px;color:var(--tx2);font-weight:700;padding:10px 10px 3px;letter-spacing:.8px;text-transform:uppercase;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;color:var(--tx2);border:none;background:none;width:100%;text-align:right;transition:.2s;}
+.ni:hover{background:var(--sur2);color:var(--tx);}
+.ni.on{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.18));color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.ni-ico{font-size:14px;width:18px;text-align:center;}
+/* MAIN */
+.main{margin-right:235px;flex:1;padding:26px;}
+/* PAGE HEADER */
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.pt{font-size:20px;font-weight:900;}.pt span{color:var(--blue);}
+.ha{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;}
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--indigo));color:#fff;}
+.btn-p:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 14px rgba(59,130,246,.4);}
+.btn-g{background:var(--sur2);color:var(--tx2);border:1px solid var(--bd);}
+.btn-g:hover{color:var(--tx);background:var(--sur3);}
+.btn-d{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+.btn-sm{padding:4px 9px;font-size:11px;}
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.sc{background:var(--sur);border-radius:var(--r);padding:18px;border:1px solid var(--bd);position:relative;overflow:hidden;transition:.2s;}
+.sc::before{content:'';position:absolute;top:0;right:0;width:3px;height:100%;background:var(--c,var(--blue));}
+.sc:hover{border-color:var(--c,var(--blue));transform:translateY(-2px);}
+.sl{font-size:10px;color:var(--tx2);font-weight:600;letter-spacing:.4px;margin-bottom:7px;}
+.sv{font-size:21px;font-weight:900;margin-bottom:3px;color:var(--c,var(--tx));}
+.ss{font-size:10px;color:var(--tx2);}
+.si{position:absolute;top:14px;left:14px;font-size:22px;opacity:.09;}
+/* NET BOX */
+.nb{background:linear-gradient(135deg,rgba(16,185,129,.07),rgba(59,130,246,.07));border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+.ni2{text-align:center;}
+.nil{font-size:10px;color:var(--tx2);font-weight:600;margin-bottom:2px;}
+.niv{font-size:16px;font-weight:900;}
+/* CHARTS */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:20px;}
+.cc{background:var(--sur);border-radius:var(--r);border:1px solid var(--bd);padding:18px;}
+.ct{font-size:13px;font-weight:700;margin-bottom:13px;}
+.bc{display:flex;align-items:flex-end;gap:4px;height:110px;}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:2px;}
+.bar{width:100%;background:linear-gradient(180deg,var(--blue),var(--indigo));border-radius:4px 4px 0 0;position:relative;min-height:2px;transition:.5s;}
+.bar.eb{background:linear-gradient(180deg,var(--red),var(--orange));}
+.bv{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;color:var(--tx);white-space:nowrap;}
+.bl{font-size:8px;color:var(--tx2);font-weight:600;}
+.dw{display:flex;align-items:center;gap:14px;}
+.dn{width:80px;height:80px;flex-shrink:0;}
+.dl{display:flex;flex-direction:column;gap:5px;flex:1;}
+.li{display:flex;align-items:center;gap:6px;font-size:11px;}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+/* TABLE */
+.tc{background:var(--sur);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin-bottom:18px;}
+.th{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.tt{font-size:14px;font-weight:700;}
+.sw{position:relative;}
+.sw input{background:var(--sur2);border:1px solid var(--bd);border-radius:8px;padding:7px 12px 7px 32px;color:var(--tx);font-family:'Cairo',sans-serif;font-size:12px;outline:none;width:185px;transition:.2s;}
+.sw input:focus{border-color:var(--blue);}
+.sw::before{content:'🔍';position:absolute;left:9px;top:8px;font-size:12px;}
+.fs{background:var(--sur2);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;color:var(--tx);font-family:'Cairo',sans-serif;font-size:12px;outline:none;cursor:pointer;}
+table{width:100%;border-collapse:collapse;}
+th{padding:10px 14px;font-size:11px;color:var(--tx2);font-weight:700;text-align:right;background:var(--sur2);border-bottom:1px solid var(--bd);}
+td{padding:10px 14px;font-size:12px;border-bottom:1px solid var(--bd);color:var(--tx);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(59,130,246,.03);}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;}
+.b-منتهي{background:rgba(148,163,184,.1);color:var(--tx2);border:1px solid rgba(148,163,184,.2);}
+.b-نشط{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.2);}
+.b-مؤكد{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.b-ملغي{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+/* SOURCE TAGS */
+.src{display:inline-flex;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;}
+.s-bk{background:rgba(0,107,199,.15);color:#4da6ff;}
+.s-ab{background:rgba(255,90,96,.15);color:#ff7070;}
+.s-mb{background:rgba(245,158,11,.15);color:var(--gold);}
+.s-aq{background:rgba(99,102,241,.15);color:#a5b4fc;}
+.s-jz{background:rgba(16,185,129,.15);color:var(--green);}
+/* CALENDAR */
+.calw{background:var(--sur);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin-bottom:20px;}
+.calh{padding:13px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;}
+.calnb{background:var(--sur2);border:1px solid var(--bd);color:var(--tx);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);}
+.caldn{padding:8px;text-align:center;font-size:10px;font-weight:700;color:var(--tx2);background:var(--sur2);border-bottom:1px solid var(--bd);}
+.cald{padding:6px;min-height:68px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);transition:.15s;}
+.cald:nth-child(7n){border-right:none;}
+.cald:hover{background:rgba(59,130,246,.05);}
+.cald.tod{background:rgba(59,130,246,.07);}
+.cald.om{opacity:.2;}
+.cald .dn{font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:2px;}
+.cald.tod .dn{color:var(--blue);}
+.cev{font-size:8px;font-weight:700;padding:1px 4px;border-radius:3px;margin-bottom:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+/* EXPENSE CATS */
+.ecg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+.ecat{background:var(--sur);border:1px solid var(--bd);border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:8px;}
+.ecico{font-size:17px;}
+.ecnm{font-size:10px;color:var(--tx2);font-weight:600;}
+.ecv{font-size:13px;font-weight:800;color:var(--red);}
+/* UNITS */
+.ug{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.uc{background:var(--sur);border-radius:var(--r);border:1px solid var(--bd);padding:16px;transition:.2s;}
+.uc:hover{border-color:var(--blue);transform:translateY(-2px);}
+.un{font-size:14px;font-weight:800;}
+.ua{font-size:11px;color:var(--tx2);margin-top:1px;}
+.ust{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px;}
+.us{background:var(--sur2);border-radius:7px;padding:8px 10px;}
+.usl{font-size:9px;color:var(--tx2);font-weight:600;margin-bottom:2px;}
+.usv{font-size:12px;font-weight:800;}
+/* TENANTS */
+.teng{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.tenc{background:var(--sur);border-radius:var(--r);border:1px solid var(--bd);padding:16px;transition:.2s;cursor:pointer;}
+.tenc:hover{border-color:var(--purple);transform:translateY(-1px);}
+.tenav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--purple));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;margin-bottom:9px;}
+.tennm{font-size:13px;font-weight:800;margin-bottom:2px;}
+.tenph{font-size:11px;color:var(--tx2);direction:ltr;text-align:right;margin-bottom:7px;}
+.tenm{display:flex;gap:4px;flex-wrap:wrap;}
+.ttag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--sur2);color:var(--tx2);}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.mo.on{display:flex;}
+.md{background:var(--sur);border-radius:16px;border:1px solid var(--bd);width:570px;max-width:95vw;max-height:90vh;overflow-y:auto;animation:mIn .22s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.mh{padding:17px 20px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--sur);z-index:2;}
+.mh h3{font-size:14px;font-weight:800;}
+.mc{background:var(--sur2);border:1px solid var(--bd);color:var(--tx2);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.mb{padding:18px;display:flex;flex-direction:column;gap:12px;}
+.mf{padding:13px 18px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:7px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:11px;font-weight:700;color:var(--tx2);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg input,.fg select,.fg textarea{background:var(--sur2);border:1px solid var(--bd);border-radius:8px;padding:8px 11px;color:var(--tx);font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:.2s;width:100%;}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+.fg textarea{resize:none;height:65px;}
+.fg select option{background:var(--sur2);}
+.calcbox{background:var(--sur2);border-radius:8px;padding:11px;border:1px solid var(--bd);font-size:12px;}
+/* TABS */
+.tabs{display:flex;gap:1px;background:var(--sur2);border-radius:8px;padding:3px;margin-bottom:16px;width:fit-content;}
+.tab{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;color:var(--tx2);transition:.2s;border:none;background:none;font-family:'Cairo',sans-serif;}
+.tab.on{background:var(--sur);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.3);}
+/* SECTION */
+.sec{display:none;}.sec.on{display:block;}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:245px;background:var(--sur);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;z-index:9999;animation:su .3s ease;box-shadow:0 8px 28px rgba(0,0,0,.5);}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px;}
+/* MOBILE NAV BAR */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sur);border-top:1px solid var(--bd);z-index:200;padding:6px 0 10px;}
+.mob-nav-inner{display:flex;justify-content:space-around;align-items:center;}
+.mni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px;border-radius:8px;border:none;background:none;color:var(--tx2);font-family:'Cairo',sans-serif;transition:.2s;min-width:44px;}
+.mni.on{color:var(--blue);}
+.mni-ico{font-size:20px;}
+.mni-lbl{font-size:9px;font-weight:700;}
+@media(max-width:750px){
+  .sidebar{display:none;}
+  .main{margin-right:0;padding:16px 12px 80px;}
+  .mob-nav{display:block;}
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .cg{grid-template-columns:1fr}
+  .ug,.teng{grid-template-columns:1fr 1fr}
+  .ecg{grid-template-columns:1fr 1fr}
+  .fr{grid-template-columns:1fr}
+  .nb{gap:6px;padding:10px 12px;}
+  .niv{font-size:14px;}
+  .toast{right:16px;bottom:80px;}
+  .sw input{width:150px;}
+  .ha{gap:5px;}
+  .pt{font-size:17px;}
+  table{font-size:11px;}
+  th,td{padding:8px 10px;}
+}
+@media(min-width:751px) and (max-width:900px){
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .cg{grid-template-columns:1fr}
+  .ug,.teng{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-ico">🏠</div>
+    <div class="logo-tx">فلة الأصيلة<small>نظام التأجير اليومي</small></div>
+  </div>
+  <nav>
+    <div class="nsec">الرئيسية</div>
+    <button class="ni on" onclick="go('dash')"><span class="ni-ico">📊</span>لوحة التحكم</button>
+    <div class="nsec">الحجوزات</div>
+    <button class="ni" onclick="go('res')"><span class="ni-ico">📋</span>سجل الحجوزات</button>
+    <button class="ni" onclick="go('cal')"><span class="ni-ico">📅</span>تقويم الحجوزات</button>
+    <div class="nsec">المالية</div>
+    <button class="ni" onclick="go('exp')"><span class="ni-ico">💸</span>المصروفات</button>
+    <button class="ni" onclick="go('rep')"><span class="ni-ico">📈</span>التقارير</button>
+    <div class="nsec">الإدارة</div>
+    <button class="ni" onclick="go('units')"><span class="ni-ico">🏡</span>الوحدات</button>
+    <button class="ni" onclick="go('ten')"><span class="ni-ico">👥</span>أرشيف العملاء</button>
+  </nav>
+</aside>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mob-nav">
+  <div class="mob-nav-inner">
+    <button class="mni on" id="mni-dash" onclick="go('dash')"><span class="mni-ico">📊</span><span class="mni-lbl">الرئيسية</span></button>
+    <button class="mni" id="mni-res" onclick="go('res')"><span class="mni-ico">📋</span><span class="mni-lbl">الحجوزات</span></button>
+    <button class="mni" id="mni-exp" onclick="go('exp')"><span class="mni-ico">💸</span><span class="mni-lbl">المصروفات</span></button>
+    <button class="mni" id="mni-ten" onclick="go('ten')"><span class="mni-ico">👥</span><span class="mni-lbl">العملاء</span></button>
+    <button class="mni" id="mni-more" onclick="toggleMoreMenu()"><span class="mni-ico">☰</span><span class="mni-lbl">المزيد</span></button>
+  </div>
+</div>
+<div id="moreMenu" style="display:none;position:fixed;bottom:68px;left:0;right:0;background:var(--sur);border-top:1px solid var(--bd);z-index:199;padding:10px 16px;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+    <button class="mni" style="background:var(--sur2);border-radius:10px;padding:10px 6px;" onclick="go('cal');closeMoreMenu()"><span class="mni-ico">📅</span><span class="mni-lbl">التقويم</span></button>
+    <button class="mni" style="background:var(--sur2);border-radius:10px;padding:10px 6px;" onclick="go('rep');closeMoreMenu()"><span class="mni-ico">📈</span><span class="mni-lbl">التقارير</span></button>
+    <button class="mni" style="background:var(--sur2);border-radius:10px;padding:10px 6px;" onclick="go('units');closeMoreMenu()"><span class="mni-ico">🏡</span><span class="mni-lbl">الوحدات</span></button>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ========== DASHBOARD ========== -->
+<div id="s-dash" class="sec on">
+  <div class="ph">
+    <div><div class="pt">لوحة <span>التحكم</span></div><div style="font-size:11px;color:var(--tx2);margin-top:2px" id="todayLbl"></div></div>
+    <button class="btn btn-p" onclick="openResModal()">➕ إضافة حجز</button>
+  </div>
+  <div class="sg" id="dashStats"></div>
+  <div class="nb" id="netBox"></div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">📊 الإيرادات مقابل المصروفات</div>
+      <div style="display:flex;gap:8px;font-size:10px;font-weight:700;margin-bottom:8px">
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block"></span>إيرادات</span>
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:var(--red);display:inline-block"></span>مصروفات</span>
+      </div>
+      <div class="bc" id="dashChart"></div>
+      <div id="dashChartLbls" style="display:flex;gap:4px;margin-top:4px"></div>
+    </div>
+    <div class="cc">
+      <div class="ct">🌐 مصادر الحجوزات</div>
+      <div class="dw" id="srcChart"></div>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="th"><div class="tt">🕒 آخر الحجوزات</div></div>
+    <table><thead><tr><th>رقم الحجز</th><th>الشقة</th><th>المستأجر</th><th>الدخول</th><th>الليالي</th><th>المبلغ</th><th>المصدر</th><th>الحالة</th></tr></thead>
+    <tbody id="dashResTable"></tbody></table>
+  </div>
+</div>
+
+<!-- ========== RESERVATIONS ========== -->
+<div id="s-res" class="sec">
+  <div class="ph">
+    <div class="pt">سجل <span>الحجوزات</span></div>
+    <div class="ha">
+      <div class="sw"><input type="text" placeholder="بحث..." id="resSearch" oninput="filterRes()"></div>
+      <select class="fs" id="resFilterUnit" onchange="filterRes()"><option value="">كل الوحدات</option></select>
+      <select class="fs" id="resFilterStat" onchange="filterRes()">
+        <option value="">كل الحالات</option><option>نشط</option><option>مؤكد</option><option>منتهي</option><option>ملغي</option>
+      </select>
+      <button class="btn btn-p" onclick="openResModal()">➕ إضافة حجز</button>
+    </div>
+  </div>
+  <div class="tc">
+    <table><thead><tr>
+      <th>رقم الحجز</th><th>الشقة</th><th>المستأجر</th><th>الجوال</th>
+      <th>الدخول</th><th>الخروج</th><th>الليالي</th><th>الإجمالي</th>
+      <th>العمولة</th><th>المصدر</th><th>الحالة</th><th>استلام</th><th>تقييم</th><th>إجراء</th>
+    </tr></thead><tbody id="resBody"></tbody></table>
+  </div>
+</div>
+
+<!-- ========== CALENDAR ========== -->
+<div id="s-cal" class="sec">
+  <div class="ph">
+    <div class="pt">تقويم <span>الحجوزات</span></div>
+    <div class="ha">
+      <button class="calnb btn btn-g" onclick="prevM()">›</button>
+      <button class="calnb btn btn-g" onclick="nextM()">‹</button>
+    </div>
+  </div>
+  <div class="calw">
+    <div class="calh">
+      <div class="tt" id="calTitle"></div>
+      <div style="display:flex;gap:5px;font-size:10px;font-weight:700">
+        <span style="background:rgba(16,185,129,.15);color:var(--green);padding:2px 7px;border-radius:4px">نشط</span>
+        <span style="background:rgba(59,130,246,.15);color:var(--blue);padding:2px 7px;border-radius:4px">مؤكد</span>
+        <span style="background:rgba(148,163,184,.1);color:var(--tx2);padding:2px 7px;border-radius:4px">منتهي</span>
+      </div>
+    </div>
+    <div class="calg" id="calGrid"></div>
+  </div>
+</div>
+
+<!-- ========== EXPENSES ========== -->
+<div id="s-exp" class="sec">
+  <div class="ph">
+    <div class="pt">إدارة <span>المصروفات</span></div>
+    <div class="ha">
+      <select class="fs" id="expFUnit" onchange="renderExp()"><option value="">كل الوحدات</option></select>
+      <select class="fs" id="expFMonth" onchange="renderExp()">
+        <option value="">كل الشهور</option>
+        <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
+        <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
+        <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
+        <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
+      </select>
+      <button class="btn btn-p" onclick="openExpModal()">➕ إضافة مصروف</button>
+    </div>
+  </div>
+  <div class="sg" id="expStats"></div>
+  <div class="ecg" id="expCats"></div>
+  <div class="tc">
+    <div class="th"><div class="tt">📋 سجل المصروفات</div></div>
+    <table><thead><tr>
+      <th>التاريخ</th><th>الوحدة</th><th>نوع المصروف</th><th>المبلغ</th><th>إيصال</th><th>ملاحظات</th><th>الشهر</th><th>إجراء</th>
+    </tr></thead><tbody id="expBody"></tbody></table>
+  </div>
+</div>
+
+<!-- ========== REPORTS ========== -->
+<div id="s-rep" class="sec">
+  <div class="ph">
+    <div class="pt">التقارير <span>والإحصائيات</span></div>
+    <div class="ha">
+      <select class="fs" id="repYear" onchange="renderRepTab(curRepTab)">
+        <option value="2025">2025</option><option value="2026">2026</option>
+      </select>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="repTab('ov')">نظرة عامة</button>
+    <button class="tab" onclick="repTab('un')">تفصيل الوحدات</button>
+    <button class="tab" onclick="repTab('pl')">الربح والخسارة</button>
+  </div>
+  <div id="rep-ov"></div>
+  <div id="rep-un" style="display:none"></div>
+  <div id="rep-pl" style="display:none"></div>
+</div>
+
+<!-- ========== UNITS ========== -->
+<div id="s-units" class="sec">
+  <div class="ph">
+    <div class="pt">إدارة <span>الوحدات</span></div>
+    <button class="btn btn-p" onclick="openUnitModal()">➕ إضافة وحدة</button>
+  </div>
+  <div class="ug" id="unitsGrid"></div>
+</div>
+
+<!-- ========== TENANTS ========== -->
+<div id="s-ten" class="sec">
+  <div class="ph">
+    <div class="pt">أرشيف <span>العملاء</span></div>
+    <div class="ha">
+      <div class="sw"><input type="text" placeholder="بحث بالاسم أو الجوال..." id="tenSearch" oninput="renderTen()"></div>
+    </div>
+  </div>
+  <div id="tenStats" style="margin-bottom:18px"></div>
+  <div class="teng" id="tenGrid"></div>
+</div>
+
+</main>
+</div>
+
+<!-- ===== RESERVATION MODAL ===== -->
+<div class="mo" id="resModal">
+<div class="md">
+  <div class="mh"><h3 id="resMTitle">إضافة حجز جديد</h3><button class="mc" onclick="cm('resModal')">✕</button></div>
+  <div class="mb">
+    <input type="hidden" id="eRIdx">
+    <div class="fr">
+      <div class="fg"><label>رقم الحجز</label><input type="number" id="r-id" placeholder="12345"></div>
+      <div class="fg"><label>الشقة</label><select id="r-unit"></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>اسم المستأجر</label><input type="text" id="r-ten"></div>
+      <div class="fg"><label>رقم الجوال</label><input type="text" id="r-ph" placeholder="05xxxxxxxx"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>تاريخ الدخول</label><input type="date" id="r-in" oninput="calcP()"></div>
+      <div class="fg"><label>تاريخ الخروج</label><input type="date" id="r-out" oninput="calcP()"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>سعر الليلة (ريال)</label><input type="number" id="r-price" oninput="calcP()"></div>
+      <div class="fg"><label>مصدر الحجز</label>
+        <select id="r-src"><option>بوكينق</option><option>Airbnb</option><option>مبيت</option><option>عقار</option><option>جاذر ان</option><option>مباشر</option></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>حالة الحجز</label>
+        <select id="r-stat"><option>مؤكد</option><option>نشط</option><option>منتهي</option><option>ملغي</option></select></div>
+      <div class="fg"><label>استلام المبلغ بنكياً</label>
+        <select id="r-rcv"><option value="false">لا ✗</option><option value="true">نعم ✓</option></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>تم التقييم</label>
+        <select id="r-rev"><option value="false">لا</option><option value="true">نعم ⭐</option></select></div>
+      <div class="fg"><label>ملاحظات</label><input type="text" id="r-notes"></div>
+    </div>
+    <div class="calcbox" id="r-calc"></div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-g" onclick="cm('resModal')">إلغاء</button>
+    <button class="btn btn-p" onclick="saveRes()">💾 حفظ الحجز</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== EXPENSE MODAL ===== -->
+<div class="mo" id="expModal">
+<div class="md">
+  <div class="mh"><h3 id="expMTitle">إضافة مصروف</h3><button class="mc" onclick="cm('expModal')">✕</button></div>
+  <div class="mb">
+    <input type="hidden" id="eEIdx">
+    <div class="fr">
+      <div class="fg"><label>التاريخ</label><input type="date" id="e-date"></div>
+      <div class="fg"><label>الوحدة</label><select id="e-unit"></select></div>
+    </div>
+    <div class="fg"><label>نوع المصروف</label>
+      <select id="e-cat">
+        <option>صيانة</option><option>راتب حارس</option><option>ضيافة</option><option>نظافه</option>
+        <option>اغراض نظافة</option><option>فاتورة انترنت</option><option>فاتورة كهرباء</option>
+        <option>مغسلة</option><option>عمولة المنصات التأجيرية</option><option>تسويق</option>
+        <option>مسحوبات خاصة</option><option>رسوم تحويل</option><option>تلفيات</option>
+        <option>نثريات</option><option>فاتوره مياه</option><option>مسترجعات</option>
+        <option>ضريبة القيمة المضافة</option><option>تكاليف تأسيسية</option><option>أخرى</option>
+      </select></div>
+    <div class="fr">
+      <div class="fg"><label>المبلغ (ريال)</label><input type="number" id="e-amt"></div>
+      <div class="fg"><label>رقم الإيصال</label><input type="text" id="e-rec" placeholder="اختياري"></div>
+    </div>
+    <div class="fg"><label>ملاحظات</label><textarea id="e-notes"></textarea></div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-g" onclick="cm('expModal')">إلغاء</button>
+    <button class="btn btn-p" onclick="saveExp()">💾 حفظ المصروف</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== UNIT MODAL ===== -->
+<div class="mo" id="unitModal">
+<div class="md">
+  <div class="mh"><h3 id="unitMTitle">إضافة وحدة</h3><button class="mc" onclick="cm('unitModal')">✕</button></div>
+  <div class="mb">
+    <input type="hidden" id="eUIdx">
+    <div class="fr">
+      <div class="fg"><label>اسم الوحدة</label><input type="text" id="u-name"></div>
+      <div class="fg"><label>الحي</label><input type="text" id="u-area"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>السعر اليومي</label><input type="number" id="u-daily"></div>
+      <div class="fg"><label>السعر الشهري</label><input type="number" id="u-monthly"></div>
+    </div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-g" onclick="cm('unitModal')">إلغاء</button>
+    <button class="btn btn-p" onclick="saveUnit()">💾 حفظ</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== TENANT DETAIL MODAL ===== -->
+<div class="mo" id="tenModal">
+<div class="md">
+  <div class="mh"><h3>ملف المستأجر</h3><button class="mc" onclick="cm('tenModal')">✕</button></div>
+  <div class="mb" id="tenModalBody"></div>
+</div>
+</div>
+
+<script>
+// ============================================================
+//  DATA  (from Excel file)
+// ============================================================
+let units = [
+  {name:'شقة الروضه',area:'الروضه',daily:200,monthly:3000},
+  {name:'شقة 2 عمارة الفيصلية',area:'الفيصلية',daily:150,monthly:2500},
+  {name:'شقة 3',area:'قرطبة',daily:90,monthly:0},
+  {name:'شقة 4',area:'الشرقية',daily:100,monthly:0},
+  {name:'شقة 5',area:'التحلية',daily:100,monthly:0},
+];
+
+let reservations = [
+  {id:38884,unit:'شقة الروضه',tenant:'علي احمد',phone:'0505656414',checkin:'2025-10-01',checkout:'2025-10-03',nights:2,price:500,source:'بوكينق',status:'منتهي',received:true,reviewed:true,commission:177,notes:''},
+  {id:4334,unit:'شقة 2 عمارة الفيصلية',tenant:'سامي رحيم',phone:'0505656417',checkin:'2025-10-12',checkout:'2025-10-13',nights:1,price:100,source:'جاذر ان',status:'منتهي',received:false,reviewed:false,commission:17.7,notes:''},
+  {id:6669,unit:'شقة 3',tenant:'زياد',phone:'0505656414',checkin:'2026-01-29',checkout:'2026-02-12',nights:14,price:100,source:'Airbnb',status:'منتهي',received:true,reviewed:false,commission:51.8,notes:''},
+  {id:767,unit:'شقة 4',tenant:'غيداء',phone:'',checkin:'2025-10-01',checkout:'2025-10-04',nights:3,price:100,source:'مبيت',status:'منتهي',received:false,reviewed:false,commission:25.8,notes:''},
+  {id:9898,unit:'شقة 5',tenant:'بلال احمد',phone:'',checkin:'2025-10-15',checkout:'2026-01-25',nights:102,price:100,source:'عقار',status:'منتهي',received:false,reviewed:false,commission:0,notes:''},
+  {id:9987,unit:'شقة 3',tenant:'سامر',phone:'',checkin:'2025-10-19',checkout:'2025-10-21',nights:2,price:90,source:'بوكينق',status:'منتهي',received:false,reviewed:false,commission:31.86,notes:''},
+  {id:999,unit:'شقة 3',tenant:'',phone:'',checkin:'2025-10-22',checkout:'2025-10-23',nights:1,price:90,source:'جاذر ان',status:'منتهي',received:false,reviewed:false,commission:15.93,notes:''},
+];
+
+let expenses = [
+  {date:'2025-04-04',unit:'شقة 3',cat:'راتب حارس',amount:100,receipt:'IMAGE777.jpg',notes:'',month:4,year:2025},
+  {date:'2025-04-06',unit:'شقة 4',cat:'فاتورة كهرباء',amount:250,receipt:'',notes:'',month:4,year:2025},
+  {date:'2025-04-09',unit:'شقة 5',cat:'عمولة المنصات التأجيرية',amount:320,receipt:'',notes:'',month:4,year:2025},
+  {date:'2025-08-10',unit:'شقه 6',cat:'ضيافة',amount:200,receipt:'',notes:'',month:8,year:2025},
+  {date:'2025-08-11',unit:'شقة 4',cat:'نظافه',amount:100,receipt:'IMAGE777.jpg',notes:'',month:8,year:2025},
+  {date:'2025-09-06',unit:'كل الوحدات',cat:'راتب حارس',amount:300,receipt:'',notes:'',month:9,year:2025},
+  {date:'2025-09-09',unit:'كل الوحدات',cat:'عمولة المنصات التأجيرية',amount:121,receipt:'',notes:'',month:9,year:2025},
+];
+
+// ============================================================
+//  UTILS
+// ============================================================
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const money=n=>`${Number(n||0).toLocaleString('ar-SA',{maximumFractionDigits:0})} ر.س`;
+const fd=d=>{if(!d)return'—';const p=d.split('-');return`${p[2]}/${p[1]}/${p[0]}`;};
+const srcCls=s=>{
+  if(!s)return'';
+  if(s.includes('بوكينق'))return's-bk';
+  if(s.toLowerCase().includes('airbnb'))return's-ab';
+  if(s.includes('مبيت'))return's-mb';
+  if(s.includes('عقار'))return's-aq';
+  if(s.includes('جاذر'))return's-jz';
+  return'';
+};
+const catIco=c=>({'صيانة':'🔧','راتب حارس':'👷','ضيافة':'☕','نظافه':'🧹','اغراض نظافة':'🧴','فاتورة انترنت':'📶','فاتورة كهرباء':'⚡','مغسلة':'👕','عمولة المنصات التأجيرية':'🌐','تسويق':'📣','مسحوبات خاصة':'💵','رسوم تحويل':'🏦','تلفيات':'💔','نثريات':'🪙','فاتوره مياه':'💧','مسترجعات':'↩️','ضريبة القيمة المضافة':'📄','تكاليف تأسيسية':'🏗️','أخرى':'📌'})[c]||'📌';
+const COLS=['#3b82f6','#ef4444','#f59e0b','#6366f1','#10b981','#a855f7','#06b6d4'];
+
+// ============================================================
+//  NAV
+// ============================================================
+let curSec='dash', curRepTab='ov';
+
+function go(sec){
+  curSec=sec;
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+sec).classList.add('on');
+  document.querySelectorAll('.ni').forEach(b=>{if(b.getAttribute('onclick')?.includes("'"+sec+"'"))b.classList.add('on');});
+  // mobile nav
+  document.querySelectorAll('.mni').forEach(b=>b.classList.remove('on'));
+  const mn=document.getElementById('mni-'+sec);if(mn)mn.classList.add('on');
+  ({dash:renderDash,res:renderRes,cal:renderCal,exp:renderExp,rep:renderReports,units:renderUnits,ten:renderTen})[sec]?.();
+}
+function toggleMoreMenu(){
+  const m=document.getElementById('moreMenu');
+  m.style.display=m.style.display==='none'?'block':'none';
+}
+function closeMoreMenu(){
+  document.getElementById('moreMenu').style.display='none';
+}
+// Close more menu on outside tap
+document.addEventListener('click',e=>{
+  const mm=document.getElementById('moreMenu');
+  if(mm&&mm.style.display==='block'&&!mm.contains(e.target)&&!e.target.closest('[onclick="toggleMoreMenu()"]'))
+    mm.style.display='none';
+});
+
+// ============================================================
+//  DASHBOARD
+// ============================================================
+function renderDash(){
+  document.getElementById('todayLbl').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const tRev=reservations.reduce((a,r)=>a+r.price*r.nights,0);
+  const tExp=expenses.reduce((a,e)=>a+e.amount,0);
+  const tComm=reservations.reduce((a,r)=>a+(r.commission||0),0);
+  const net=tRev-tExp-tComm;
+  const active=reservations.filter(r=>r.status==='نشط'||r.status==='مؤكد').length;
+
+  document.getElementById('dashStats').innerHTML=`
+    <div class="sc" style="--c:var(--green)"><div class="si">💰</div><div class="sl">إجمالي الإيرادات</div><div class="sv">${money(tRev)}</div><div class="ss">${reservations.length} حجز</div></div>
+    <div class="sc" style="--c:var(--red)"><div class="si">💸</div><div class="sl">إجمالي المصروفات</div><div class="sv">${money(tExp)}</div><div class="ss">${expenses.length} بند مصروف</div></div>
+    <div class="sc" style="--c:var(--blue)"><div class="si">🏠</div><div class="sl">الوحدات</div><div class="sv">${units.length}</div><div class="ss">${active} حجز نشط حالياً</div></div>
+    <div class="sc" style="--c:var(--orange)"><div class="si">🌐</div><div class="sl">عمولات المنصات</div><div class="sv">${money(tComm)}</div><div class="ss">محسومة تلقائياً</div></div>`;
+
+  document.getElementById('netBox').innerHTML=`
+    <div class="ni2"><div class="nil">الإيرادات</div><div class="niv" style="color:var(--green)">${money(tRev)}</div></div>
+    <div style="color:var(--tx2);font-size:18px">−</div>
+    <div class="ni2"><div class="nil">المصروفات</div><div class="niv" style="color:var(--red)">${money(tExp)}</div></div>
+    <div style="color:var(--tx2);font-size:18px">−</div>
+    <div class="ni2"><div class="nil">العمولات</div><div class="niv" style="color:var(--orange)">${money(tComm)}</div></div>
+    <div style="color:var(--tx2);font-size:18px">=</div>
+    <div class="ni2"><div class="nil">صافي الربح</div><div class="niv" style="color:${net>=0?'var(--green)':'var(--red)'}">${money(net)}</div></div>`;
+
+  // Bar chart
+  const mR=Array(12).fill(0),mE=Array(12).fill(0);
+  reservations.forEach(r=>{mR[new Date(r.checkin).getMonth()]+=r.price*r.nights;});
+  expenses.forEach(e=>{mE[e.month-1]+=e.amount;});
+  const maxV=Math.max(...mR,...mE,1);
+  const sm=['ي','ف','م','أ','م','ج','ج','أ','س','أ','ن','د'];
+  document.getElementById('dashChart').innerHTML=mR.map((v,i)=>`
+    <div class="bcol">
+      <div class="bar" style="height:${(v/maxV)*100}%">${v>0?`<span class="bv">${Math.round(v/1000)}k</span>`:''}</div>
+      <div class="bar eb" style="height:${(mE[i]/maxV)*100}%"></div>
+    </div>`).join('');
+  document.getElementById('dashChartLbls').innerHTML=sm.map(m=>`<div style="flex:1;text-align:center;font-size:8px;color:var(--tx2);font-weight:700">${m}</div>`).join('');
+
+  // Donut chart
+  const src={};
+  reservations.forEach(r=>{src[r.source]=(src[r.source]||0)+r.price*r.nights;});
+  const tot=Object.values(src).reduce((a,b)=>a+b,0)||1;
+  let off=0;const circ=2*Math.PI*40;
+  const ents=Object.entries(src).sort((a,b)=>b[1]-a[1]);
+  const segs=ents.map(([k,v],i)=>{const p=v/tot,d=p*circ;const s=`<circle cx="50" cy="50" r="40" fill="none" stroke="${COLS[i%COLS.length]}" stroke-width="16" stroke-dasharray="${d} ${circ-d}" stroke-dashoffset="${-off*circ}" transform="rotate(-90 50 50)"/>`;off+=p;return s;}).join('');
+  document.getElementById('srcChart').innerHTML=`
+    <svg class="dn" viewBox="0 0 100 100">${segs}</svg>
+    <div class="dl">${ents.map(([k,v],i)=>`<div class="li"><div class="ld" style="background:${COLS[i%COLS.length]}"></div><span style="color:var(--tx2);flex:1">${k}</span><span style="font-weight:800;font-size:11px">${money(v)}</span></div>`).join('')}</div>`;
+
+  // Recent table
+  document.getElementById('dashResTable').innerHTML=[...reservations].slice(-6).reverse().map(r=>`
+    <tr>
+      <td><b style="color:var(--blue)">#${r.id}</b></td>
+      <td style="font-weight:600">${r.unit}</td>
+      <td>${r.tenant||'—'}</td>
+      <td>${fd(r.checkin)}</td>
+      <td><b>${r.nights}</b><span style="color:var(--tx2);font-size:10px"> ليلة</span></td>
+      <td style="font-weight:700;color:var(--green)">${money(r.price*r.nights)}</td>
+      <td><span class="src ${srcCls(r.source)}">${r.source}</span></td>
+      <td><span class="badge b-${r.status}">${r.status}</span></td>
+    </tr>`).join('');
+}
+
+// ============================================================
+//  RESERVATIONS
+// ============================================================
+function renderRes(){
+  fillUF('resFilterUnit');
+  filterRes();
+}
+function filterRes(){
+  const q=(document.getElementById('resSearch')?.value||'').toLowerCase();
+  const fu=document.getElementById('resFilterUnit')?.value||'';
+  const fs=document.getElementById('resFilterStat')?.value||'';
+  const list=reservations.filter(r=>
+    (!fu||r.unit===fu)&&(!fs||r.status===fs)&&
+    (!q||r.unit.includes(q)||String(r.id).includes(q)||r.tenant.toLowerCase().includes(q)||r.source.toLowerCase().includes(q))
+  );
+  document.getElementById('resBody').innerHTML=list.map(r=>`
+    <tr>
+      <td><b style="color:var(--blue)">#${r.id}</b></td>
+      <td style="font-weight:600">${r.unit}</td>
+      <td>${r.tenant||'—'}</td>
+      <td style="direction:ltr;text-align:right;color:var(--tx2);font-size:11px">${r.phone?'0'+r.phone.replace(/^0/,''):'-'}</td>
+      <td>${fd(r.checkin)}</td><td>${fd(r.checkout)}</td>
+      <td style="text-align:center;font-weight:800">${r.nights}</td>
+      <td style="font-weight:700;color:var(--green)">${money(r.price*r.nights)}</td>
+      <td style="color:var(--orange)">${money(r.commission||0)}</td>
+      <td><span class="src ${srcCls(r.source)}">${r.source}</span></td>
+      <td><span class="badge b-${r.status}">${r.status}</span></td>
+      <td>${r.received?'<span style="color:var(--green);font-weight:700">✓</span>':'<span style="color:var(--red)">✗</span>'}</td>
+      <td>${r.reviewed?'<span style="color:var(--gold)">⭐</span>':'<span style="color:var(--tx2)">—</span>'}</td>
+      <td><div style="display:flex;gap:3px">
+        <button class="btn btn-g btn-sm" onclick="editRes(${reservations.indexOf(r)})">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="delRes(${reservations.indexOf(r)})">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ============================================================
+//  CALENDAR
+// ============================================================
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
+function renderCal(){
+  document.getElementById('calTitle').textContent=`${MN[calM]} ${calY}`;
+  const grid=document.getElementById('calGrid');grid.innerHTML='';
+  DN.forEach(d=>{const el=document.createElement('div');el.className='caldn';el.textContent=d;grid.appendChild(el);});
+  const first=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate(),today=new Date();
+  const cm2={'نشط':'rgba(16,185,129,.7)','مؤكد':'rgba(59,130,246,.7)','منتهي':'rgba(148,163,184,.35)','ملغي':'rgba(239,68,68,.5)'};
+  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cald om';grid.appendChild(el);}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');
+    const isT=calY===today.getFullYear()&&calM===today.getMonth()&&d===today.getDate();
+    el.className='cald'+(isT?' tod':'');
+    const ds=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dr=reservations.filter(r=>r.checkin<=ds&&r.checkout>ds);
+    el.innerHTML=`<div class="dn">${d}</div>`+dr.map(r=>`<div class="cev" style="background:${cm2[r.status]||'rgba(99,102,241,.5)'}">${r.unit.replace(/شق[هة]\s*/,'').trim()||r.unit}</div>`).join('');
+    grid.appendChild(el);
+  }
+}
+function prevM(){calM--;if(calM<0){calM=11;calY--;}renderCal();}
+function nextM(){calM++;if(calM>11){calM=0;calY++;}renderCal();}
+
+// ============================================================
+//  EXPENSES
+// ============================================================
+function renderExp(){
+  fillUFAll('expFUnit');
+  const fu=document.getElementById('expFUnit')?.value||'';
+  const fm=document.getElementById('expFMonth')?.value||'';
+  const list=expenses.filter(e=>(!fu||e.unit===fu)&&(!fm||e.month===parseInt(fm)));
+  const tExp=list.reduce((a,e)=>a+e.amount,0);
+  const tRev=reservations.reduce((a,r)=>a+r.price*r.nights,0);
+  const wR=list.filter(e=>e.receipt).length;
+
+  document.getElementById('expStats').innerHTML=`
+    <div class="sc" style="--c:var(--red)"><div class="si">💸</div><div class="sl">إجمالي المصروفات</div><div class="sv">${money(tExp)}</div><div class="ss">${list.length} بند</div></div>
+    <div class="sc" style="--c:var(--orange)"><div class="si">📊</div><div class="sl">نسبة من الإيرادات</div><div class="sv">${tRev>0?Math.round(tExp/tRev*100):0}%</div><div class="ss">من إجمالي الإيرادات</div></div>
+    <div class="sc" style="--c:var(--blue)"><div class="si">🧾</div><div class="sl">بإيصالات موثقة</div><div class="sv">${wR}</div><div class="ss">من أصل ${list.length} بند</div></div>
+    <div class="sc" style="--c:var(--green)"><div class="si">📉</div><div class="sl">متوسط المصروف</div><div class="sv">${money(list.length?tExp/list.length:0)}</div><div class="ss">لكل بند</div></div>`;
+
+  const cats={};list.forEach(e=>{cats[e.cat]=(cats[e.cat]||0)+e.amount;});
+  document.getElementById('expCats').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`
+    <div class="ecat"><div class="ecico">${catIco(k)}</div><div><div class="ecnm">${k}</div><div class="ecv">${money(v)}</div></div></div>`).join('');
+
+  document.getElementById('expBody').innerHTML=list.map(e=>`
+    <tr>
+      <td>${fd(e.date)}</td>
+      <td style="font-weight:600">${e.unit}</td>
+      <td><span style="display:flex;align-items:center;gap:5px">${catIco(e.cat)} ${e.cat}</span></td>
+      <td style="font-weight:700;color:var(--red)">${money(e.amount)}</td>
+      <td>${e.receipt?`<span style="color:var(--green);font-size:10px">✓ ${e.receipt}</span>`:'<span style="color:var(--tx2)">—</span>'}</td>
+      <td style="color:var(--tx2);font-size:11px">${e.notes||'—'}</td>
+      <td>${MN[e.month-1]}</td>
+      <td><div style="display:flex;gap:3px">
+        <button class="btn btn-g btn-sm" onclick="editExp(${expenses.indexOf(e)})">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="delExp(${expenses.indexOf(e)})">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ============================================================
+//  REPORTS
+// ============================================================
+function renderReports(){renderRepTab(curRepTab);}
+function repTab(t){
+  curRepTab=t;
+  ['ov','un','pl'].forEach(x=>document.getElementById('rep-'+x).style.display='none');
+  document.getElementById('rep-'+t).style.display='block';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>{if(b.getAttribute('onclick')?.includes(`'${t}'`))b.classList.add('on');});
+  renderRepTab(t);
+}
+function renderRepTab(t){
+  const yr=parseInt(document.getElementById('repYear')?.value||2025);
+  const yR=reservations.filter(r=>new Date(r.checkin).getFullYear()===yr);
+  const yE=expenses.filter(e=>e.year===yr);
+  if(t==='ov'){
+    const mR=Array(12).fill(0),mE=Array(12).fill(0);
+    yR.forEach(r=>{mR[new Date(r.checkin).getMonth()]+=r.price*r.nights;});
+    yE.forEach(e=>{mE[e.month-1]+=e.amount;});
+    const mx=Math.max(...mR,1);
+    const tRev=mR.reduce((a,b)=>a+b,0),tExp=mE.reduce((a,b)=>a+b,0);
+    document.getElementById('rep-ov').innerHTML=`
+      <div class="cg">
+        <div class="cc">
+          <div class="ct">📊 الإيرادات الشهرية ${yr}</div>
+          <div class="bc">${mR.map((v,i)=>`<div class="bcol"><div class="bar" style="height:${(v/mx)*100}%">${v>0?`<span class="bv">${Math.round(v/1000)}k</span>`:''}</div></div>`).join('')}</div>
+          <div style="display:flex;gap:4px;margin-top:4px">${MN.map(m=>`<div style="flex:1;text-align:center;font-size:8px;color:var(--tx2)">${m.slice(0,3)}</div>`).join('')}</div>
+        </div>
+        <div class="cc">
+          <div class="ct">💡 ملخص ${yr}</div>
+          ${[['إجمالي الإيرادات',money(tRev),'var(--green)'],['إجمالي المصروفات',money(tExp),'var(--red)'],['صافي الربح',money(tRev-tExp),'var(--blue)'],['عدد الحجوزات',yR.length+' حجز','var(--tx)'],['متوسط الليلة',money(yR.length?yR.reduce((a,r)=>a+r.price,0)/yR.length:0),'var(--gold)']].map(([l,v,c])=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--tx2)">${l}</span><span style="font-weight:800;color:${c}">${v}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+  if(t==='un'){
+    const rows=units.map(u=>{
+      const rev=yR.filter(r=>r.unit===u.name).reduce((a,r)=>a+r.price*r.nights,0);
+      const exp=yE.filter(e=>e.unit===u.name||e.unit==='كل الوحدات').reduce((a,e)=>a+e.amount,0);
+      const nights=yR.filter(r=>r.unit===u.name).reduce((a,r)=>a+r.nights,0);
+      return{name:u.name,rev,exp,net:rev-exp,nights};
+    }).sort((a,b)=>b.rev-a.rev);
+    const mx=rows[0]?.rev||1;
+    document.getElementById('rep-un').innerHTML=`<div class="tc"><table>
+      <thead><tr><th>الوحدة</th><th>الإيرادات</th><th>المصروفات</th><th>الصافي</th><th>الليالي</th><th>الأداء</th></tr></thead>
+      <tbody>${rows.map(u=>`<tr>
+        <td style="font-weight:700">${u.name}</td>
+        <td style="color:var(--green);font-weight:700">${money(u.rev)}</td>
+        <td style="color:var(--red)">${money(u.exp)}</td>
+        <td style="font-weight:800;color:${u.net>=0?'var(--green)':'var(--red)'}">${money(u.net)}</td>
+        <td style="text-align:center">${u.nights}</td>
+        <td><div style="background:var(--sur2);border-radius:3px;height:5px;width:80px;overflow:hidden"><div style="height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:${(u.rev/mx)*100}%"></div></div></td>
+      </tr>`).join('')}</tbody></table></div>`;
+  }
+  if(t==='pl'){
+    const mR=Array(12).fill(0),mE=Array(12).fill(0),mC=Array(12).fill(0);
+    yR.forEach(r=>{const m=new Date(r.checkin).getMonth();mR[m]+=r.price*r.nights;mC[m]+=(r.commission||0);});
+    yE.forEach(e=>{mE[e.month-1]+=e.amount;});
+    document.getElementById('rep-pl').innerHTML=`<div class="tc"><table>
+      <thead><tr><th>الشهر</th><th>الإيرادات</th><th>المصروفات</th><th>العمولات</th><th>الصافي</th><th>الحالة</th></tr></thead>
+      <tbody>${MN.map((mn,i)=>{const net=mR[i]-mE[i]-mC[i];return`<tr>
+        <td style="font-weight:700">${mn}</td>
+        <td style="color:var(--green)">${money(mR[i])}</td>
+        <td style="color:var(--red)">${money(mE[i])}</td>
+        <td style="color:var(--orange)">${money(mC[i])}</td>
+        <td style="font-weight:800;color:${net>0?'var(--green)':net<0?'var(--red)':'var(--tx2)'}">${money(net)}</td>
+        <td>${net>0?'<span style="color:var(--green);font-size:11px;font-weight:700">▲ ربح</span>':net<0?'<span style="color:var(--red);font-size:11px;font-weight:700">▼ خسارة</span>':'<span style="color:var(--tx2);font-size:11px">—</span>'}</td>
+      </tr>`}).join('')}</tbody></table></div>`;
+  }
+}
+
+// ============================================================
+//  UNITS
+// ============================================================
+function renderUnits(){
+  document.getElementById('unitsGrid').innerHTML=units.map((u,i)=>{
+    const uR=reservations.filter(r=>r.unit===u.name);
+    const rev=uR.reduce((a,r)=>a+r.price*r.nights,0);
+    const exp=expenses.filter(e=>e.unit===u.name).reduce((a,e)=>a+e.amount,0);
+    return`<div class="uc">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:11px">
+        <div><div class="un">${u.name}</div><div class="ua">📍 ${u.area||'—'}</div></div>
+        <div style="display:flex;gap:3px">
+          <button class="btn btn-g btn-sm" onclick="editUnit(${i})">✏️</button>
+          <button class="btn btn-d btn-sm" onclick="delUnit(${i})">🗑️</button>
+        </div>
+      </div>
+      <div class="ust">
+        <div class="us"><div class="usl">السعر اليومي</div><div class="usv" style="color:var(--blue)">${money(u.daily)}</div></div>
+        <div class="us"><div class="usl">السعر الشهري</div><div class="usv" style="color:var(--indigo)">${money(u.monthly)}</div></div>
+        <div class="us"><div class="usl">الإيرادات</div><div class="usv" style="color:var(--green)">${money(rev)}</div></div>
+        <div class="us"><div class="usl">المصروفات</div><div class="usv" style="color:var(--red)">${money(exp)}</div></div>
+        <div class="us"><div class="usl">الليالي المؤجرة</div><div class="usv">${uR.reduce((a,r)=>a+r.nights,0)}</div></div>
+        <div class="us"><div class="usl">عدد الحجوزات</div><div class="usv">${uR.length}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function editUnit(i){
+  const u=units[i];
+  document.getElementById('eUIdx').value=i;
+  document.getElementById('unitMTitle').textContent='تعديل الوحدة';
+  document.getElementById('u-name').value=u.name;
+  document.getElementById('u-area').value=u.area||'';
+  document.getElementById('u-daily').value=u.daily||'';
+  document.getElementById('u-monthly').value=u.monthly||'';
+  document.getElementById('unitModal').classList.add('on');
+}
+function delUnit(i){if(confirm('حذف الوحدة؟')){units.splice(i,1);renderUnits();toast('🗑️ تم حذف الوحدة');}}
+
+// ============================================================
+//  TENANTS ARCHIVE
+// ============================================================
+function renderTen(){
+  const q=(document.getElementById('tenSearch')?.value||'').toLowerCase();
+  // Build archive from reservations data
+  const tm={};
+  reservations.forEach(r=>{
+    if(!r.tenant)return;
+    if(!tm[r.tenant])tm[r.tenant]={name:r.tenant,phone:r.phone,res:[],srcs:new Set(),unitSet:new Set()};
+    tm[r.tenant].res.push(r);
+    tm[r.tenant].srcs.add(r.source);
+    tm[r.tenant].unitSet.add(r.unit);
+  });
+  let list=Object.values(tm).sort((a,b)=>b.res.length-a.res.length);
+  if(q)list=list.filter(t=>t.name.toLowerCase().includes(q)||(t.phone||'').includes(q));
+
+  const all=Object.values(tm);
+  // Stats
+  document.getElementById('tenStats').innerHTML=`<div class="sg">
+    <div class="sc" style="--c:var(--indigo)"><div class="si">👥</div><div class="sl">إجمالي العملاء</div><div class="sv">${all.length}</div><div class="ss">مستأجر مسجل</div></div>
+    <div class="sc" style="--c:var(--gold)"><div class="si">⭐</div><div class="sl">تقييمات مكتملة</div><div class="sv">${reservations.filter(r=>r.reviewed).length}</div><div class="ss">من ${reservations.length} حجز</div></div>
+    <div class="sc" style="--c:var(--green)"><div class="si">🔄</div><div class="sl">عملاء متكررون</div><div class="sv">${all.filter(t=>t.res.length>1).length}</div><div class="ss">حجزوا أكثر من مرة</div></div>
+    <div class="sc" style="--c:var(--orange)"><div class="si">📱</div><div class="sl">برقم جوال</div><div class="sv">${all.filter(t=>t.phone).length}</div><div class="ss">جوال مسجل</div></div>
+  </div>`;
+
+  // Cards
+  document.getElementById('tenGrid').innerHTML=list.map(t=>{
+    const spend=t.res.reduce((a,r)=>a+r.price*r.nights,0);
+    const last=[...t.res].sort((a,b)=>new Date(b.checkin)-new Date(a.checkin))[0];
+    const ini=t.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+    return`<div class="tenc" onclick="showTen('${t.name.replace(/'/g,"\\'")}')">
+      <div class="tenav">${ini}</div>
+      <div class="tennm">${t.name}</div>
+      <div class="tenph">${t.phone?'0'+String(t.phone).replace(/^0/,''):'بدون جوال'}</div>
+      <div class="tenm">
+        <span class="ttag">🏨 ${t.res.length} حجز</span>
+        <span class="ttag" style="color:var(--green)">💰 ${money(spend)}</span>
+        ${t.res.length>1?'<span class="ttag" style="color:var(--gold)">⭐ متكرر</span>':''}
+        <span class="ttag">${fd(last.checkin)}</span>
+      </div>
+    </div>`;
+  }).join('')||'<div style="color:var(--tx2);padding:20px">لا يوجد عملاء مسجلون</div>';
+}
+
+function showTen(name){
+  const tRes=reservations.filter(r=>r.tenant===name).sort((a,b)=>new Date(b.checkin)-new Date(a.checkin));
+  if(!tRes.length)return;
+  const spend=tRes.reduce((a,r)=>a+r.price*r.nights,0);
+  const nights=tRes.reduce((a,r)=>a+r.nights,0);
+  const ph=tRes[0].phone?'0'+String(tRes[0].phone).replace(/^0/,''):'بدون جوال';
+  const ini=name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  document.getElementById('tenModalBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:13px;margin-bottom:16px">
+      <div class="tenav" style="width:48px;height:48px;font-size:16px;margin:0">${ini}</div>
+      <div><div style="font-size:15px;font-weight:900">${name}</div><div style="color:var(--tx2);font-size:11px;direction:ltr">${ph}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px">
+      <div class="us"><div class="usl">إجمالي الإنفاق</div><div class="usv" style="color:var(--green)">${money(spend)}</div></div>
+      <div class="us"><div class="usl">عدد الحجوزات</div><div class="usv">${tRes.length}</div></div>
+      <div class="us"><div class="usl">إجمالي الليالي</div><div class="usv">${nights}</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:8px">📋 سجل الحجوزات</div>
+    ${tRes.map(r=>`
+      <div style="background:var(--sur2);border-radius:8px;padding:10px 13px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700;font-size:13px">${r.unit} <span class="badge b-${r.status}" style="font-size:9px">${r.status}</span></div>
+          <div style="color:var(--tx2);font-size:10px;margin-top:2px">${fd(r.checkin)} ← ${fd(r.checkout)} · ${r.nights} ليلة</div>
+          <div style="margin-top:3px;display:flex;gap:4px">
+            ${r.received?'<span style="color:var(--green);font-size:10px;font-weight:700">✓ استلم</span>':'<span style="color:var(--red);font-size:10px">✗ لم يستلم</span>'}
+            ${r.reviewed?'<span style="color:var(--gold);font-size:10px;font-weight:700">⭐ قيّم</span>':''}
+          </div>
+        </div>
+        <div style="text-align:left">
+          <div style="font-weight:800;color:var(--green)">${money(r.price*r.nights)}</div>
+          <span class="src ${srcCls(r.source)}" style="font-size:9px">${r.source}</span>
+          <div style="color:var(--orange);font-size:10px;margin-top:2px">عمولة: ${money(r.commission||0)}</div>
+        </div>
+      </div>`).join('')}`;
+  document.getElementById('tenModal').classList.add('on');
+}
+
+// ============================================================
+//  MODAL HELPERS
+// ============================================================
+function cm(id){document.getElementById(id).classList.remove('on');}
+
+// close on backdrop click
+document.querySelectorAll('.mo').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on');});});
+
+function fillUF(id){
+  const s=document.getElementById(id);if(!s)return;
+  const cur=s.value;
+  s.innerHTML=`<option value="">كل الوحدات</option>`+units.map(u=>`<option${u.name===cur?' selected':''}>${u.name}</option>`).join('');
+}
+function fillUFAll(id){
+  const s=document.getElementById(id);if(!s)return;
+  const cur=s.value;
+  s.innerHTML=`<option value="">كل الوحدات</option>`+[...units.map(u=>u.name),'كل الوحدات'].map(n=>`<option${n===cur?' selected':''}>${n}</option>`).join('');
+}
+
+// --- Reservation Modal ---
+function openResModal(){
+  fillUF('r-unit');
+  document.getElementById('eRIdx').value='';
+  document.getElementById('resMTitle').textContent='إضافة حجز جديد';
+  ['r-id','r-ten','r-ph','r-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('r-price').value='';
+  document.getElementById('r-stat').value='مؤكد';
+  document.getElementById('r-rcv').value='false';
+  document.getElementById('r-rev').value='false';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('r-in').value=today;
+  document.getElementById('r-out').value=today;
+  document.getElementById('r-calc').innerHTML='';
+  document.getElementById('resModal').classList.add('on');
+}
+function editRes(i){
+  const r=reservations[i];fillUF('r-unit');
+  document.getElementById('eRIdx').value=i;
+  document.getElementById('resMTitle').textContent='تعديل الحجز #'+r.id;
+  document.getElementById('r-id').value=r.id;
+  document.getElementById('r-unit').value=r.unit;
+  document.getElementById('r-ten').value=r.tenant;
+  document.getElementById('r-ph').value=r.phone;
+  document.getElementById('r-in').value=r.checkin;
+  document.getElementById('r-out').value=r.checkout;
+  document.getElementById('r-price').value=r.price;
+  document.getElementById('r-src').value=r.source;
+  document.getElementById('r-stat').value=r.status;
+  document.getElementById('r-rcv').value=String(r.received);
+  document.getElementById('r-rev').value=String(r.reviewed||false);
+  document.getElementById('r-notes').value=r.notes||'';
+  calcP();
+  document.getElementById('resModal').classList.add('on');
+}
+function calcP(){
+  const ci=document.getElementById('r-in').value,co=document.getElementById('r-out').value;
+  const p=parseFloat(document.getElementById('r-price').value)||0;
+  if(ci&&co&&p){
+    const n=Math.max(0,Math.round((new Date(co)-new Date(ci))/86400000));
+    const tot=n*p,comm=Math.round(tot*0.177*10)/10;
+    document.getElementById('r-calc').innerHTML=`
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--tx2)">عدد الليالي</span><span style="font-weight:800">${n} ليلة</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--tx2)">الإجمالي</span><span style="font-weight:800;color:var(--green)">${money(tot)}</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--tx2)">العمولة التقديرية (17.7%)</span><span style="color:var(--orange)">${money(comm)}</span></div>`;
+  }else document.getElementById('r-calc').innerHTML='';
+}
+function saveRes(){
+  const ci=document.getElementById('r-in').value,co=document.getElementById('r-out').value;
+  const n=Math.max(0,Math.round((new Date(co)-new Date(ci))/86400000));
+  const price=parseFloat(document.getElementById('r-price').value)||0;
+  const r={
+    id:parseInt(document.getElementById('r-id').value)||Math.floor(Math.random()*90000+10000),
+    unit:document.getElementById('r-unit').value,tenant:document.getElementById('r-ten').value,
+    phone:document.getElementById('r-ph').value,checkin:ci,checkout:co,nights:n,price,
+    source:document.getElementById('r-src').value,status:document.getElementById('r-stat').value,
+    received:document.getElementById('r-rcv').value==='true',
+    reviewed:document.getElementById('r-rev').value==='true',
+    commission:Math.round(price*n*0.177*10)/10,notes:document.getElementById('r-notes').value,
+  };
+  const idx=document.getElementById('eRIdx').value;
+  if(idx!=='')reservations[parseInt(idx)]=r;else reservations.push(r);
+  cm('resModal');
+  ({dash:renderDash,res:renderRes,cal:renderCal,ten:renderTen})[curSec]?.();
+  toast('✅ تم حفظ الحجز بنجاح');
+}
+function delRes(i){if(confirm('هل تريد حذف هذا الحجز؟')){reservations.splice(i,1);({dash:renderDash,res:renderRes,ten:renderTen})[curSec]?.();toast('🗑️ تم حذف الحجز');}}
+
+// --- Expense Modal ---
+function openExpModal(){
+  fillUFAll('e-unit');
+  document.getElementById('eEIdx').value='';
+  document.getElementById('expMTitle').textContent='إضافة مصروف';
+  document.getElementById('e-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('e-amt').value='';
+  document.getElementById('e-rec').value='';
+  document.getElementById('e-notes').value='';
+  document.getElementById('expModal').classList.add('on');
+}
+function editExp(i){
+  const e=expenses[i];fillUFAll('e-unit');
+  document.getElementById('eEIdx').value=i;
+  document.getElementById('expMTitle').textContent='تعديل المصروف';
+  document.getElementById('e-date').value=e.date;
+  document.getElementById('e-unit').value=e.unit;
+  document.getElementById('e-cat').value=e.cat;
+  document.getElementById('e-amt').value=e.amount;
+  document.getElementById('e-rec').value=e.receipt||'';
+  document.getElementById('e-notes').value=e.notes||'';
+  document.getElementById('expModal').classList.add('on');
+}
+function saveExp(){
+  const date=document.getElementById('e-date').value,d=new Date(date);
+  const e={date,unit:document.getElementById('e-unit').value,cat:document.getElementById('e-cat').value,
+    amount:parseFloat(document.getElementById('e-amt').value)||0,
+    receipt:document.getElementById('e-rec').value,notes:document.getElementById('e-notes').value,
+    month:d.getMonth()+1,year:d.getFullYear()};
+  const idx=document.getElementById('eEIdx').value;
+  if(idx!=='')expenses[parseInt(idx)]=e;else expenses.push(e);
+  cm('expModal');renderExp();toast('✅ تم حفظ المصروف');
+}
+function delExp(i){if(confirm('حذف هذا المصروف؟')){expenses.splice(i,1);renderExp();toast('🗑️ تم الحذف');}}
+
+// --- Unit Modal ---
+function openUnitModal(){
+  document.getElementById('eUIdx').value='';
+  document.getElementById('unitMTitle').textContent='إضافة وحدة';
+  ['u-name','u-area','u-daily','u-monthly'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('unitModal').classList.add('on');
+}
+function saveUnit(){
+  const n=document.getElementById('u-name').value.trim();if(!n)return;
+  const u={name:n,area:document.getElementById('u-area').value,daily:parseFloat(document.getElementById('u-daily').value)||0,monthly:parseFloat(document.getElementById('u-monthly').value)||0};
+  const idx=document.getElementById('eUIdx').value;
+  if(idx!=='')units[parseInt(idx)]=u;else units.push(u);
+  cm('unitModal');renderUnits();toast('✅ تمت إضافة الوحدة');
+}
+
+// --- Toast ---
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+renderDash();
+</script>
+</body>
+</html>
